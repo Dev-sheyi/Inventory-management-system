@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Supplier — Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="suppliers">
+
+    <div class="app-layout">
+        <div data-include="partials/sidebar.html"></div>
+
+        <main class="app-main">
+            <div class="app-topbar">
+                <h1>Add Supplier</h1>
+            </div>
+
+            <form class="form-page" id="supplier-form" novalidate>
+                <div class="form-grid">
+                    <div>
+                        <label for="supplier-name">Supplier Name</label>
+                        <input type="text" id="supplier-name" name="name" required>
+                    </div>
+                    <div>
+                        <label for="supplier-contact">Contact Person</label>
+                        <input type="text" id="supplier-contact" name="contact" required>
+                    </div>
+                    <div>
+                        <label for="supplier-email">Email</label>
+                        <input type="email" id="supplier-email" name="email" required>
+                    </div>
+                    <div>
+                        <label for="supplier-phone">Phone Number</label>
+                        <input type="tel" id="supplier-phone" name="phone" required>
+                    </div>
+                    <div class="full-width">
+                        <label for="supplier-address">Address</label>
+                        <textarea id="supplier-address" name="address" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-page-actions">
+                    <button type="submit" class="get-started-btn">Save Supplier</button>
+                    <button type="button" class="btn-secondary" onclick="window.location.href='suppliers.html'">Cancel</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="includes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

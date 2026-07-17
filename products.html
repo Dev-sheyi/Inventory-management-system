@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products — Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="products">
+
+    <div class="app-layout">
+        <div data-include="partials/sidebar.html"></div>
+
+        <main class="app-main">
+            <div id="alert-banner-slot"></div>
+
+            <div class="app-topbar">
+                <h1>Products</h1>
+                <button class="get-started-btn" onclick="window.location.href='product-form.html'">+ Add Product</button>
+            </div>
+
+            <div class="table-toolbar">
+                <input type="search" id="product-search" placeholder="Search by name, SKU, or supplier...">
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Supplier</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="products-table-body"></tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="includes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports — Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="reports">
+
+    <div class="app-layout">
+        <div data-include="partials/sidebar.html"></div>
+
+        <main class="app-main">
+            <div id="alert-banner-slot"></div>
+
+            <div class="app-topbar">
+                <h1>Reports</h1>
+            </div>
+
+            <div class="summary-cards" id="report-summary-cards"></div>
+
+            <div class="dashboard-grid">
+                <div class="chart-card">
+                    <h3>Stock Value by Product</h3>
+                    <div class="bar-chart" id="stock-value-chart"></div>
+                </div>
+
+                <div class="alert-card">
+                    <h3>Stock by Category</h3>
+                    <ul class="alert-list" id="category-breakdown-list"></ul>
+                </div>
+            </div>
+
+            <h2 style="margin:35px 0 20px; font-size:1.3rem;">Products Report</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Quantity in Stock</th>
+                        <th>Unit Price</th>
+                        <th>Stock Value</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="reports-table-body"></tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="includes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

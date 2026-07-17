@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers — Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="suppliers">
+
+    <div class="app-layout">
+        <div data-include="partials/sidebar.html"></div>
+
+        <main class="app-main">
+            <div class="app-topbar">
+                <h1>Suppliers</h1>
+                <button class="get-started-btn" onclick="window.location.href='supplier-form.html'">+ Add Supplier</button>
+            </div>
+
+            <div class="table-toolbar">
+                <input type="search" id="supplier-search" placeholder="Search by name or contact person...">
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Supplier Name</th>
+                        <th>Contact Person</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Products Supplied</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="suppliers-table-body"></tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="includes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

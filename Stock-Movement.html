@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Movement — Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="stock-movement">
+
+    <div class="app-layout">
+        <div data-include="partials/sidebar.html"></div>
+
+        <main class="app-main">
+            <div id="alert-banner-slot"></div>
+
+            <div class="app-topbar">
+                <h1>Stock Movement</h1>
+            </div>
+
+            <div class="dashboard-grid">
+                <form class="form-page" id="stock-movement-form" novalidate>
+                    <h3 style="margin-bottom:20px;">Record a Movement</h3>
+
+                    <div class="form-grid">
+                        <div>
+                            <label for="movement-product">Product</label>
+                            <select id="movement-product" name="product" required></select>
+                        </div>
+                        <div>
+                            <label for="movement-type">Movement Type</label>
+                            <select id="movement-type" name="type" required>
+                                <option value="in">Stock In</option>
+                                <option value="out">Stock Out</option>
+                                <option value="adjustment">Adjustment</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="movement-quantity">Quantity</label>
+                            <input type="number" id="movement-quantity" name="quantity" min="1" required>
+                        </div>
+                        <div>
+                            <label for="movement-date">Date</label>
+                            <input type="date" id="movement-date" name="date" required>
+                        </div>
+                        <div class="full-width">
+                            <label for="movement-note">Note / Reason</label>
+                            <textarea id="movement-note" name="note" rows="2" placeholder="e.g. New delivery, damaged stock, stock count correction"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-page-actions">
+                        <button type="submit" class="get-started-btn">Record Movement</button>
+                    </div>
+                </form>
+
+                <div class="alert-card">
+                    <h3>Current Stock Snapshot</h3>
+                    <ul class="alert-list" id="stock-snapshot-list"></ul>
+                </div>
+            </div>
+
+            <h2 style="margin:35px 0 20px; font-size:1.3rem;">Movement History</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody id="movement-history-body"></tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="includes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

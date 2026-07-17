@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales — Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="sales">
+
+    <div class="app-layout">
+        <div data-include="partials/sidebar.html"></div>
+
+        <main class="app-main">
+            <div id="alert-banner-slot"></div>
+
+            <div class="app-topbar">
+                <h1>Sales</h1>
+            </div>
+
+            <div class="dashboard-grid">
+                <form class="form-page" id="sales-form" novalidate>
+                    <h3 style="margin-bottom:20px;">Record a Sale</h3>
+
+                    <div class="form-grid">
+                        <div>
+                            <label for="sale-product">Product</label>
+                            <select id="sale-product" name="product" required></select>
+                        </div>
+                        <div>
+                            <label for="sale-quantity">Quantity Sold</label>
+                            <input type="number" id="sale-quantity" name="quantity" min="1" required>
+                        </div>
+                        <div>
+                            <label for="sale-price">Unit Price (₦)</label>
+                            <input type="number" id="sale-price" name="price" min="0" step="0.01" required readonly>
+                        </div>
+                        <div>
+                            <label for="sale-total">Total (₦)</label>
+                            <input type="text" id="sale-total" name="total" readonly>
+                        </div>
+                        <div>
+                            <label for="sale-customer">Customer Name (optional)</label>
+                            <input type="text" id="sale-customer" name="customer" placeholder="Walk-in customer">
+                        </div>
+                        <div>
+                            <label for="sale-date">Date</label>
+                            <input type="date" id="sale-date" name="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-page-actions">
+                        <button type="submit" class="get-started-btn">Record Sale</button>
+                    </div>
+                </form>
+
+                <div class="alert-card">
+                    <h3>Today's Summary</h3>
+                    <ul class="alert-list" id="sales-summary-list"></ul>
+                </div>
+            </div>
+
+            <h2 style="margin:35px 0 20px; font-size:1.3rem;">Sales History</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                        <th>Customer</th>
+                    </tr>
+                </thead>
+                <tbody id="sales-history-body"></tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="includes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
