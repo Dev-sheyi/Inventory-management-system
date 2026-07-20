@@ -114,6 +114,7 @@ header {
   text-align: center;
   padding: 100px 10%;
   background: #f7f9fc;
+  height: 100vh;
 }
 
 .home h4 {
